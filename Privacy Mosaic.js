@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/Startanuki07
 // @license      MIT
 // @author       Star_tanuki07
-// @version      1.0.1.4
+// @version      1.0.1.5
 // @description  Universal privacy mosaic – blur or redact handles, IDs, and avatars on any site
 // @description:en-US  Universal privacy mosaic – blur or redact handles, IDs, and avatars on any site
 // @description:zh-TW  通用隱私馬賽克工具──在任何網站模糊或遮蔽使用者名稱、ID 與頭像
@@ -459,7 +459,7 @@
 
   const P        = 'pm';
   const STORE    = 'pm_cfg_v4';
-  const DEBOUNCE = 350;
+  const SCAN_DELAY = 350;
   const FAB_REVEAL_MS = 3000;
 
   const AVATAR_SEL = [
@@ -510,7 +510,7 @@
   function detectLang(){
     if(cfg.lang)return cfg.lang;
     const nav=(navigator.language||'en').toLowerCase();
-    if(nav.startsWith('zh-tw')||nav.startsWith('zh-hant'))return 'zh-TW';
+    if(nav.startsWith('zh-tw')||nav.startsWith('zh-hant')||nav.startsWith('zh-hk')||nav.startsWith('zh-mo'))return 'zh-TW';
     if(nav.startsWith('zh'))return 'zh-CN';
     if(nav.startsWith('ja'))return 'ja';
     if(nav.startsWith('ko'))return 'ko';
@@ -534,6 +534,13 @@
     if(typeof cfg.highlightDefaultRules!=='boolean')cfg.highlightDefaultRules=false;
     if(!Array.isArray(cfg.disabledDefaultSelectors))cfg.disabledDefaultSelectors=[];
     else cfg.disabledDefaultSelectors=cfg.disabledDefaultSelectors.filter(s=>ALL_SEL.includes(s));
+    if(Array.isArray(cfg.customRules)){
+      cfg.customRules.forEach(r=>{
+        if(!r||typeof r.selector!=='string')return;
+        const clean=r.selector.replace(/\.pm-(?:active|custom-active|blur|redact|img-hidden|detect-hl)(?![\w-])/g,'').trim();
+        if(clean&&clean!==r.selector)r.selector=clean;
+      });
+    }
   }
   function saveCfg(){GM_setValue(STORE,JSON.stringify(cfg));}
 
@@ -1651,14 +1658,14 @@
     const offsiteBadge=showEdit?'':
       `<span class="${P}-rule-badge" title="${escapeHtmlAttr(t('rule_edit_elsewhere')(rule.site||''))}">${t('rule_offsite')}</span>`;
     return `
-      <div class="${P}-sw${rule.enabled?' on':''}" data-rid="${rule.id}" style="width:36px;height:20px;flex-shrink:0;margin-top:2px;"></div>
+      <div class="${P}-sw${rule.enabled?' on':''}" data-rid="${escapeHtmlAttr(rule.id)}" style="width:36px;height:20px;flex-shrink:0;margin-top:2px;"></div>
       <div class="${P}-rule-main">
         <span class="${P}-rule-name" title="${escapeHtmlAttr(rule.selector)}">${escapeHtmlText(rule.name||rule.selector)}</span>
         ${offsiteBadge}
       </div>
       <div class="${P}-rule-icons">
-        <span class="${P}-rule-icon" data-action="edit" data-rid="${rule.id}" title="${showEdit?t('rule_edit'):t('rule_edit_elsewhere')(rule.site||'')}">✏️</span>
-        <span class="${P}-rule-icon" data-action="del" data-rid="${rule.id}" title="${t('rule_delete')}">✕</span>
+        <span class="${P}-rule-icon" data-action="edit" data-rid="${escapeHtmlAttr(rule.id)}" title="${escapeHtmlAttr(showEdit?t('rule_edit'):t('rule_edit_elsewhere')(rule.site||''))}">✏️</span>
+        <span class="${P}-rule-icon" data-action="del" data-rid="${escapeHtmlAttr(rule.id)}" title="${t('rule_delete')}">✕</span>
       </div>
     `;
   }
@@ -2051,24 +2058,30 @@
     e.preventDefault();e.stopPropagation();
     if(detectHoverEl) detectHoverEl.classList.remove(`${P}-detect-hl`);
     const selector=generateSelector(el);
+    const editId=detectEditId;
     exitDetectMode();
-    showRuleDialog(selector);
+    showRuleDialog(selector,{editId});
   }
 
   function generateSelector(el){
-    if(el.dataset.testid) return `[data-testid="${el.dataset.testid}"]`;
+    const ok=s=>{try{return el.matches(s);}catch(_){return false;}};
+    const q=v=>String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+    let s;
+    if(el.dataset.testid){
+      try{s=`[data-testid="${q(el.dataset.testid)}"]`;if(ok(s))return s;}catch(_){}
+    }
     if(el.id&&!/^[0-9]/.test(el.id)&&!el.id.includes(':')&&el.id.length<60){
-      try{return `#${CSS.escape(el.id)}`;}catch(_){}
+      try{s=`#${CSS.escape(el.id)}`;if(ok(s))return s;}catch(_){}
     }
     const al=el.getAttribute('aria-label');
     if(al&&al.length<50){
-      try{return `${el.tagName.toLowerCase()}[aria-label="${al.replace(/"/g,'\\"')}"]`;}catch(_){}
+      try{s=`${el.tagName.toLowerCase()}[aria-label="${q(al)}"]`;if(ok(s))return s;}catch(_){}
     }
     const stable=[...el.classList].filter(c=>
-      !/^r-[a-z0-9]+$/.test(c)&&!/^css-/.test(c)&&c.length>2&&c.length<40
+      !/^pm-/.test(c)&&!/^r-[a-z0-9]+$/.test(c)&&!/^css-/.test(c)&&c.length>2&&c.length<40
     );
     if(stable.length&&stable.length<=3){
-      try{return `${el.tagName.toLowerCase()}.${stable.map(c=>CSS.escape(c)).join('.')}`;}catch(_){}
+      try{s=`${el.tagName.toLowerCase()}.${stable.map(c=>CSS.escape(c)).join('.')}`;if(ok(s))return s;}catch(_){}
     }
     return buildPathSelector(el,0);
   }
@@ -2086,7 +2099,7 @@
   }
 
   function showRuleDialog(selector,opts={}){
-    const{readonly=false,site=location.hostname,onSaved=null}=opts;
+    const{readonly=false,site=location.hostname,onSaved=null,editId=detectEditId}=opts;
     let backdrop=document.getElementById(`${P}-rule-dialog-backdrop`);
     if(!backdrop){
       backdrop=document.createElement('div');
@@ -2096,7 +2109,7 @@
     backdrop.classList.add('open');
 
     let dlg=document.getElementById(`${P}-rule-dialog`);
-    const existingRule=detectEditId?cfg.customRules.find(r=>r.id===detectEditId):null;
+    const existingRule=editId?cfg.customRules.find(r=>r.id===editId):null;
     const isEdit=!!existingRule;
 
     if(!dlg){
@@ -2140,7 +2153,7 @@
       if(isEdit){
         if(!readonly)existingRule.selector=selector;
         existingRule.name=name;saveCfg();
-        removeCustomEffects();if(enabled)scanCustomRules();
+        removeCustomEffects();if(enabled)scanCustomRules();updateCount();
         closeRuleDialog();
         afterSave();
       } else {
@@ -2149,7 +2162,7 @@
         if(!isFirstRule)afterSave();
       }
     });
-    nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){dlg.querySelector(`#${P}-rd-save`).click();}});
+    nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){dlg.querySelector(`#${P}-rd-save`).click();}});
   }
 
   function closeRuleDialog(){
@@ -2285,7 +2298,7 @@
     const isFirstRule=cfg.customRules.length===0;
     const id=`rule_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
     cfg.customRules.push({id,name,selector,site:location.hostname,enabled:true});
-    saveCfg();syncObserver();if(enabled)scanCustomRules();renderCustomRules();
+    saveCfg();syncObserver();if(enabled)scanCustomRules();updateCount();renderCustomRules();
     if(isFirstRule)showFirstRuleTip(onFirstRuleDismiss);
     return isFirstRule;
   }
@@ -2305,6 +2318,7 @@
     });
     cfg.customRules=cfg.customRules.filter(r=>r.id!==id);
     saveCfg();syncObserver();renderCustomRules();
+    updateCount();
   }
 
   function toggleRule(id){
@@ -2314,7 +2328,7 @@
     saveCfg();
     const sw=panelEl?.querySelector(`.${P}-sw[data-rid="${id}"]`);
     if(sw)sw.classList.toggle('on',rule.enabled);
-    if(rule.enabled){syncObserver();if(enabled)scanCustomRules();}
+    if(rule.enabled){syncObserver();if(enabled)scanCustomRules();updateCount();}
     else{
       document.querySelectorAll(`.${P}-custom-active`).forEach(el=>{
         if((el.dataset.pmRids||'').includes(id)){
@@ -2330,6 +2344,7 @@
         }
       });
       syncObserver();
+      updateCount();
     }
   }
 
@@ -2524,17 +2539,19 @@
     const inner=root.querySelectorAll?[...root.querySelectorAll(SEL)]:[];
     [...self,...inner].forEach(c=>{
       if(c.closest?.(GUARD))return;
+      const revive=[];
       const walker=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,{
         acceptNode(n){
           if(!/@\w{2,30}/.test(n.nodeValue))return NodeFilter.FILTER_SKIP;
           if(n.parentElement?.closest('script,style,noscript,textarea,input'))return NodeFilter.FILTER_REJECT;
-          if(n.parentElement?.dataset?.pmH)return NodeFilter.FILTER_SKIP;
+          if(n.parentElement?.dataset?.pmH){revive.push(n.parentElement);return NodeFilter.FILTER_SKIP;}
           return NodeFilter.FILTER_ACCEPT;
         }
       });
       const nodes=[];let nd;
       while((nd=walker.nextNode()))nodes.push(nd);
       nodes.forEach(wrapHandleNode);
+      revive.forEach(sp=>{if(!sp.classList.contains(ACTIVE))applyTo(sp,'default');});
     });
   }
 
@@ -2572,11 +2589,12 @@
       mutations.forEach(({addedNodes})=>{
         addedNodes.forEach(node=>{if(node.nodeType===1)pendingNodes.add(node);});
       });
-      clearTimeout(scanTimer);
+      if(scanTimer)return;
       scanTimer=setTimeout(()=>{
+        scanTimer=null;
         const batch=[...pendingNodes];pendingNodes.clear();
-        batch.forEach(node=>scanAndTag(node));
-      },DEBOUNCE);
+        batch.forEach(node=>{if(node.isConnected)scanAndTag(node);});
+      },SCAN_DELAY);
     });
   }
 
@@ -2585,7 +2603,7 @@
       if(observerRef) observerRef.observe(document.body,{childList:true,subtree:true});
     } else {
       if(observerRef) observerRef.disconnect();
-      clearTimeout(scanTimer);pendingNodes.clear();
+      clearTimeout(scanTimer);scanTimer=null;pendingNodes.clear();
     }
   }
 
@@ -2655,11 +2673,19 @@
     SKELETON_VARS.forEach(k=>{if(skVars[k])document.documentElement.style.setProperty(k,skVars[k]);});
     applyHighlightDefault();
 
+    const stage=(name,fn)=>{
+      try{fn();}
+      catch(err){console.warn(`[Privacy Mosaic] ${name} failed:`,err);}
+    };
     const go=()=>{
-      buildFab();buildPanel();registerMenus();setupExemption();startObserver();
-      if(enabled)scanAndTag();
-      syncObserver();
-      if(isFirstRun){saveCfg();openPanel();}
+      stage('buildFab',buildFab);
+      stage('buildPanel',buildPanel);
+      stage('registerMenus',registerMenus);
+      stage('setupExemption',setupExemption);
+      stage('startObserver',startObserver);
+      stage('initialScan',()=>{if(enabled)scanAndTag();});
+      stage('syncObserver',syncObserver);
+      stage('firstRun',()=>{if(isFirstRun){saveCfg();openPanel();}});
     };
     document.readyState==='loading'
       ?document.addEventListener('DOMContentLoaded',go)
