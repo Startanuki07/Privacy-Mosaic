@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/Startanuki07
 // @license      MIT
 // @author       Star_tanuki07
-// @version      1.0.1.6
+// @version      1.0.1.8
 // @description  Universal privacy mosaic – blur or redact handles, IDs, and avatars on any site
 // @description:en-US  Universal privacy mosaic – blur or redact handles, IDs, and avatars on any site
 // @description:zh-TW  通用隱私馬賽克工具──在任何網站模糊或遮蔽使用者名稱、ID 與頭像
@@ -64,7 +64,7 @@
       ob_next_title:'Get started',ob_next_body:'Open the Rules tab above and add your first rule to start masking this site.',
       ob_next:'Next',ob_skip:'Skip',ob_gotit:'Got it',
       first_rule_tip_title:'First custom rule added',first_rule_tip_body:'Since you\'re now using your own rule, you may want to turn off all built-in rules to avoid any overlap or conflict.',first_rule_tip_warn:'Built-in rules are off. Turn them back on anytime from the Rule Manager.',first_rule_tip_ok:'Got it',
-      rule_saved:(name,n)=>`Rule saved: ${name} · ${n} element${n!==1?'s':''} matched on this page`,rule_saved_zero:name=>`Rule saved: ${name} · Nothing matched on this page. The selector may be too specific.`,rule_saved_off:name=>`Rule saved: ${name} · Masking is off, so nothing is masked yet. Turn on "${t('enable')}".`,
+      drag_hint:'Drag to reposition · Double-click to reset',fab_hint_rc:'right-click:',lang_auto:'Auto',rule_saved_broad:(name,n)=>`Rule saved: ${name} · ${n} elements matched on this page. That's a lot — the selector may be too broad.`,rule_saved:(name,n)=>`Rule saved: ${name} · ${n} element${n!==1?'s':''} matched on this page`,rule_saved_zero:name=>`Rule saved: ${name} · Nothing matched on this page. The selector may be too specific.`,rule_saved_off:name=>`Rule saved: ${name} · Masking is off, so nothing is masked yet. Turn on "${t('enable')}".`,
     },
     'zh-TW':{
       title:'Privacy Mosaic',enable:'啟用遮罩',
@@ -98,7 +98,7 @@
       ob_next_title:'開始使用',ob_next_body:'點開上方的規則分頁，新增第一條規則來遮罩這個網站。',
       ob_next:'下一步',ob_skip:'跳過',ob_gotit:'知道了',
       first_rule_tip_title:'已新增第一條自訂規則',first_rule_tip_body:'既然您已經開始使用自己的規則，或許可以考慮關閉全部內建規則，避免彼此重疊或衝突。',first_rule_tip_warn:'內建規則已關閉。若要重新啟用，請至規則管理開啟。',first_rule_tip_ok:'知道了',
-      rule_saved:(name,n)=>`規則已儲存：${name} · 本頁命中 ${n} 個元素`,rule_saved_zero:name=>`規則已儲存：${name} · 本頁沒有命中任何元素，選擇器可能太具體。`,rule_saved_off:name=>`規則已儲存：${name} · 遮罩目前關閉，所以還看不到效果。請先開啟「${t('enable')}」。`,
+      drag_hint:'拖曳可移動位置 · 雙擊重設',fab_hint_rc:'右鍵：',lang_auto:'自動',rule_saved_broad:(name,n)=>`規則已儲存：${name} · 本頁命中 ${n} 個元素，數量很多，選擇器可能太籠統。`,rule_saved:(name,n)=>`規則已儲存：${name} · 本頁命中 ${n} 個元素`,rule_saved_zero:name=>`規則已儲存：${name} · 本頁沒有命中任何元素，選擇器可能太具體。`,rule_saved_off:name=>`規則已儲存：${name} · 遮罩目前關閉，所以還看不到效果。請先開啟「${t('enable')}」。`,
     },
     'zh-CN':{
       title:'Privacy Mosaic',enable:'启用遮罩',
@@ -132,7 +132,7 @@
       ob_next_title:'开始使用',ob_next_body:'点开上方的规则标签页，添加第一条规则来遮罩这个网站。',
       ob_next:'下一步',ob_skip:'跳过',ob_gotit:'知道了',
       first_rule_tip_title:'已添加第一条自定义规则',first_rule_tip_body:'既然您已经开始使用自己的规则，或许可以考虑关闭全部内置规则，避免彼此重叠或冲突。',first_rule_tip_warn:'内置规则已关闭。若要重新启用，请前往规则管理开启。',first_rule_tip_ok:'知道了',
-      rule_saved:(name,n)=>`规则已保存：${name} · 本页命中 ${n} 个元素`,rule_saved_zero:name=>`规则已保存：${name} · 本页没有命中任何元素，选择器可能太具体。`,rule_saved_off:name=>`规则已保存：${name} · 遮罩当前关闭，所以还看不到效果。请先开启「${t('enable')}」。`,
+      drag_hint:'拖动可移动位置 · 双击重置',fab_hint_rc:'右键：',lang_auto:'自动',rule_saved_broad:(name,n)=>`规则已保存：${name} · 本页命中 ${n} 个元素，数量很多，选择器可能太宽泛。`,rule_saved:(name,n)=>`规则已保存：${name} · 本页命中 ${n} 个元素`,rule_saved_zero:name=>`规则已保存：${name} · 本页没有命中任何元素，选择器可能太具体。`,rule_saved_off:name=>`规则已保存：${name} · 遮罩当前关闭，所以还看不到效果。请先开启「${t('enable')}」。`,
     },
     ja:{
       title:'Privacy Mosaic',enable:'マスクを有効化',
@@ -166,7 +166,7 @@
       ob_next_title:'始めましょう',ob_next_body:'上部の「ルール」タブを開き、最初のルールを追加してこのサイトのマスキングを開始してください。',
       ob_next:'次へ',ob_skip:'スキップ',ob_gotit:'了解',
       first_rule_tip_title:'最初のカスタムルールを追加しました',first_rule_tip_body:'独自のルールを使い始めたので、内蔵ルールとの重複や競合を避けるため、すべての内蔵ルールをオフにすることを検討できます。',first_rule_tip_warn:'内蔵ルールはオフです。再度有効にするにはルール管理から行ってください。',first_rule_tip_ok:'了解',
-      rule_saved:(name,n)=>`ルールを保存しました：${name} · このページで ${n} 件の要素に一致`,rule_saved_zero:name=>`ルールを保存しました：${name} · このページでは一致する要素がありません。セレクターが具体的すぎる可能性があります。`,rule_saved_off:name=>`ルールを保存しました：${name} · マスクがオフのため、まだ反映されません。「${t('enable')}」をオンにしてください。`,
+      drag_hint:'ドラッグで移動 · ダブルクリックでリセット',fab_hint_rc:'右クリック：',lang_auto:'自動',rule_saved_broad:(name,n)=>`ルールを保存しました：${name} · このページで ${n} 件の要素に一致しました。件数が非常に多く、セレクターが広すぎる可能性があります。`,rule_saved:(name,n)=>`ルールを保存しました：${name} · このページで ${n} 件の要素に一致`,rule_saved_zero:name=>`ルールを保存しました：${name} · このページでは一致する要素がありません。セレクターが具体的すぎる可能性があります。`,rule_saved_off:name=>`ルールを保存しました：${name} · マスクがオフのため、まだ反映されません。「${t('enable')}」をオンにしてください。`,
     },
     ko:{
       title:'Privacy Mosaic',enable:'마스크 활성화',
@@ -200,7 +200,7 @@
       ob_next_title:'시작하기',ob_next_body:'위의 규칙 탭을 열고 첫 번째 규칙을 추가하여 이 사이트의 마스킹을 시작하세요.',
       ob_next:'다음',ob_skip:'건너뛰기',ob_gotit:'확인',
       first_rule_tip_title:'첫 번째 사용자 지정 규칙 추가됨',first_rule_tip_body:'이제 자신만의 규칙을 사용하고 계시니, 중복이나 충돌을 피하기 위해 모든 내장 규칙을 꺼두는 것을 고려해 보세요.',first_rule_tip_warn:'내장 규칙이 꺼져 있습니다. 다시 켜려면 규칙 관리에서 설정하세요.',first_rule_tip_ok:'확인',
-      rule_saved:(name,n)=>`규칙이 저장되었습니다: ${name} · 이 페이지에서 요소 ${n}개 일치`,rule_saved_zero:name=>`규칙이 저장되었습니다: ${name} · 이 페이지에서 일치하는 요소가 없습니다. 선택자가 너무 구체적일 수 있습니다.`,rule_saved_off:name=>`규칙이 저장되었습니다: ${name} · 마스크가 꺼져 있어 아직 적용되지 않습니다. "${t('enable')}"을(를) 켜 주세요.`,
+      drag_hint:'드래그하여 이동 · 더블 클릭하여 초기화',fab_hint_rc:'오른쪽 클릭:',lang_auto:'자동',rule_saved_broad:(name,n)=>`규칙이 저장되었습니다: ${name} · 이 페이지에서 요소 ${n}개 일치. 개수가 매우 많아 선택자가 너무 광범위할 수 있습니다.`,rule_saved:(name,n)=>`규칙이 저장되었습니다: ${name} · 이 페이지에서 요소 ${n}개 일치`,rule_saved_zero:name=>`규칙이 저장되었습니다: ${name} · 이 페이지에서 일치하는 요소가 없습니다. 선택자가 너무 구체적일 수 있습니다.`,rule_saved_off:name=>`규칙이 저장되었습니다: ${name} · 마스크가 꺼져 있어 아직 적용되지 않습니다. "${t('enable')}"을(를) 켜 주세요.`,
     },
     es:{
       title:'Privacy Mosaic',enable:'Activar máscara',
@@ -234,7 +234,7 @@
       ob_next_title:'Comenzar',ob_next_body:'Abre la pestaña Reglas arriba y añade tu primera regla para empezar a enmascarar este sitio.',
       ob_next:'Siguiente',ob_skip:'Omitir',ob_gotit:'Entendido',
       first_rule_tip_title:'Primera regla personalizada añadida',first_rule_tip_body:'Ya que ahora usas tu propia regla, quizás quieras desactivar todas las reglas integradas para evitar solapamientos o conflictos.',first_rule_tip_warn:'Las reglas integradas están desactivadas. Puedes reactivarlas en cualquier momento desde el Administrador de reglas.',first_rule_tip_ok:'Entendido',
-      rule_saved:(name,n)=>`Regla guardada: ${name} · Coincide con ${n} elemento${n!==1?'s':''} en esta página`,rule_saved_zero:name=>`Regla guardada: ${name} · No coincide ningún elemento en esta página. El selector puede ser demasiado específico.`,rule_saved_off:name=>`Regla guardada: ${name} · El enmascarado está desactivado, así que aún no se verá. Activa "${t('enable')}".`,
+      drag_hint:'Arrastra para mover · Doble clic para restablecer',fab_hint_rc:'clic derecho:',lang_auto:'Automático',rule_saved_broad:(name,n)=>`Regla guardada: ${name} · Coincide con ${n} elementos en esta página. Son muchos: el selector puede ser demasiado amplio.`,rule_saved:(name,n)=>`Regla guardada: ${name} · Coincide con ${n} elemento${n!==1?'s':''} en esta página`,rule_saved_zero:name=>`Regla guardada: ${name} · No coincide ningún elemento en esta página. El selector puede ser demasiado específico.`,rule_saved_off:name=>`Regla guardada: ${name} · El enmascarado está desactivado, así que aún no se verá. Activa "${t('enable')}".`,
     },
     'pt-BR':{
       title:'Privacy Mosaic',enable:'Ativar máscara',
@@ -268,7 +268,7 @@
       ob_next_title:'Vamos começar',ob_next_body:'Abra a aba Regras acima e adicione sua primeira regra para começar a mascarar este site.',
       ob_next:'Próximo',ob_skip:'Pular',ob_gotit:'Entendi',
       first_rule_tip_title:'Primeira regra personalizada adicionada',first_rule_tip_body:'Já que agora você está usando sua própria regra, talvez queira desativar todas as regras integradas para evitar sobreposição ou conflito.',first_rule_tip_warn:'As regras integradas estão desativadas. Reative-as a qualquer momento no Gerenciador de regras.',first_rule_tip_ok:'Entendi',
-      rule_saved:(name,n)=>`Regra salva: ${name} · Corresponde a ${n} elemento${n!==1?'s':''} nesta página`,rule_saved_zero:name=>`Regra salva: ${name} · Nenhum elemento correspondente nesta página. O seletor pode estar específico demais.`,rule_saved_off:name=>`Regra salva: ${name} · A máscara está desativada, então ainda não aparece. Ative "${t('enable')}".`,
+      drag_hint:'Arraste para mover · Clique duas vezes para redefinir',fab_hint_rc:'clique direito:',lang_auto:'Automático',rule_saved_broad:(name,n)=>`Regra salva: ${name} · Corresponde a ${n} elementos nesta página. É bastante coisa: o seletor pode estar amplo demais.`,rule_saved:(name,n)=>`Regra salva: ${name} · Corresponde a ${n} elemento${n!==1?'s':''} nesta página`,rule_saved_zero:name=>`Regra salva: ${name} · Nenhum elemento correspondente nesta página. O seletor pode estar específico demais.`,rule_saved_off:name=>`Regra salva: ${name} · A máscara está desativada, então ainda não aparece. Ative "${t('enable')}".`,
     },
     fr:{
       title:'Privacy Mosaic',enable:'Activer le masque',
@@ -302,7 +302,7 @@
       ob_next_title:'Commencer',ob_next_body:'Ouvrez l\'onglet Règles ci-dessus et ajoutez votre première règle pour commencer à masquer ce site.',
       ob_next:'Suivant',ob_skip:'Ignorer',ob_gotit:'Compris',
       first_rule_tip_title:'Première règle personnalisée ajoutée',first_rule_tip_body:'Puisque vous utilisez désormais votre propre règle, vous pouvez envisager de désactiver toutes les règles intégrées pour éviter tout chevauchement ou conflit.',first_rule_tip_warn:'Les règles intégrées sont désactivées. Réactivez-les à tout moment depuis le gestionnaire de règles.',first_rule_tip_ok:'Compris',
-      rule_saved:(name,n)=>`Règle enregistrée : ${name} · ${n} élément${n!==1?'s':''} correspondant${n!==1?'s':''} sur cette page`,rule_saved_zero:name=>`Règle enregistrée : ${name} · Aucun élément ne correspond sur cette page. Le sélecteur est peut-être trop spécifique.`,rule_saved_off:name=>`Règle enregistrée : ${name} · Le masquage est désactivé, donc rien ne s'affiche encore. Activez « ${t('enable')} ».`,
+      drag_hint:'Glisser pour déplacer · Double-clic pour réinitialiser',fab_hint_rc:'clic droit :',lang_auto:'Automatique',rule_saved_broad:(name,n)=>`Règle enregistrée : ${name} · ${n} éléments correspondants sur cette page. C'est beaucoup : le sélecteur est peut-être trop large.`,rule_saved:(name,n)=>`Règle enregistrée : ${name} · ${n} élément${n!==1?'s':''} correspondant${n!==1?'s':''} sur cette page`,rule_saved_zero:name=>`Règle enregistrée : ${name} · Aucun élément ne correspond sur cette page. Le sélecteur est peut-être trop spécifique.`,rule_saved_off:name=>`Règle enregistrée : ${name} · Le masquage est désactivé, donc rien ne s'affiche encore. Activez « ${t('enable')} ».`,
     },
     ru:{
       title:'Privacy Mosaic',enable:'Включить маску',
@@ -336,7 +336,7 @@
       ob_next_title:'Начать',ob_next_body:'Откройте вкладку «Правила» выше и добавьте своё первое правило, чтобы начать маскировку этого сайта.',
       ob_next:'Далее',ob_skip:'Пропустить',ob_gotit:'Понятно',
       first_rule_tip_title:'Добавлено первое пользовательское правило',first_rule_tip_body:'Раз вы теперь используете собственное правило, вы можете отключить все встроенные правила, чтобы избежать пересечений или конфликтов.',first_rule_tip_warn:'Встроенные правила отключены. Включить их снова можно в любой момент в диспетчере правил.',first_rule_tip_ok:'Понятно',
-      rule_saved:(name,n)=>`Правило сохранено: ${name} · На этой странице совпало элементов: ${n}`,rule_saved_zero:name=>`Правило сохранено: ${name} · На этой странице ничего не совпало. Возможно, селектор слишком конкретный.`,rule_saved_off:name=>`Правило сохранено: ${name} · Маскировка выключена, поэтому эффекта пока нет. Включите «${t('enable')}».`,
+      drag_hint:'Перетащите, чтобы переместить · Двойной щелчок — сброс',fab_hint_rc:'правый клик:',lang_auto:'Авто',rule_saved_broad:(name,n)=>`Правило сохранено: ${name} · На этой странице совпало элементов: ${n}. Это очень много — возможно, селектор слишком широкий.`,rule_saved:(name,n)=>`Правило сохранено: ${name} · На этой странице совпало элементов: ${n}`,rule_saved_zero:name=>`Правило сохранено: ${name} · На этой странице ничего не совпало. Возможно, селектор слишком конкретный.`,rule_saved_off:name=>`Правило сохранено: ${name} · Маскировка выключена, поэтому эффекта пока нет. Включите «${t('enable')}».`,
     },
     de:{
       title:'Privacy Mosaic',enable:'Maske aktivieren',
@@ -370,7 +370,7 @@
       ob_next_title:'Loslegen',ob_next_body:'Öffnen Sie oben den Tab „Regeln“ und fügen Sie Ihre erste Regel hinzu, um diese Seite zu maskieren.',
       ob_next:'Weiter',ob_skip:'Überspringen',ob_gotit:'Verstanden',
       first_rule_tip_title:'Erste eigene Regel hinzugefügt',first_rule_tip_body:'Da Sie jetzt Ihre eigene Regel verwenden, möchten Sie vielleicht alle integrierten Regeln deaktivieren, um Überschneidungen oder Konflikte zu vermeiden.',first_rule_tip_warn:'Integrierte Regeln sind deaktiviert. Sie können sie jederzeit im Regel-Manager wieder aktivieren.',first_rule_tip_ok:'Verstanden',
-      rule_saved:(name,n)=>`Regel gespeichert: ${name} · ${n} Element${n!==1?'e':''} auf dieser Seite gefunden`,rule_saved_zero:name=>`Regel gespeichert: ${name} · Auf dieser Seite wurde nichts gefunden. Der Selektor ist möglicherweise zu spezifisch.`,rule_saved_off:name=>`Regel gespeichert: ${name} · Die Maskierung ist aus, daher ist noch nichts zu sehen. Aktiviere "${t('enable')}".`,
+      drag_hint:'Ziehen zum Verschieben · Doppelklick zum Zurücksetzen',fab_hint_rc:'Rechtsklick:',lang_auto:'Automatisch',rule_saved_broad:(name,n)=>`Regel gespeichert: ${name} · ${n} Elemente auf dieser Seite gefunden. Das sind sehr viele – der Selektor ist möglicherweise zu allgemein.`,rule_saved:(name,n)=>`Regel gespeichert: ${name} · ${n} Element${n!==1?'e':''} auf dieser Seite gefunden`,rule_saved_zero:name=>`Regel gespeichert: ${name} · Auf dieser Seite wurde nichts gefunden. Der Selektor ist möglicherweise zu spezifisch.`,rule_saved_off:name=>`Regel gespeichert: ${name} · Die Maskierung ist aus, daher ist noch nichts zu sehen. Aktiviere "${t('enable')}".`,
     },
     it:{
       title:'Privacy Mosaic',enable:'Abilita maschera',
@@ -404,7 +404,7 @@
       ob_next_title:'Inizia',ob_next_body:'Apri la scheda Regole in alto e aggiungi la tua prima regola per iniziare a mascherare questo sito.',
       ob_next:'Avanti',ob_skip:'Salta',ob_gotit:'Capito',
       first_rule_tip_title:'Prima regola personalizzata aggiunta',first_rule_tip_body:'Dato che ora usi una tua regola personalizzata, potresti voler disattivare tutte le regole integrate per evitare sovrapposizioni o conflitti.',first_rule_tip_warn:'Le regole integrate sono disattivate. Puoi riattivarle in qualsiasi momento dal Gestore regole.',first_rule_tip_ok:'Capito',
-      rule_saved:(name,n)=>`Regola salvata: ${name} · Corrisponde a ${n} element${n!==1?'i':'o'} in questa pagina`,rule_saved_zero:name=>`Regola salvata: ${name} · Nessun elemento corrisponde in questa pagina. Il selettore potrebbe essere troppo specifico.`,rule_saved_off:name=>`Regola salvata: ${name} · Il mascheramento è disattivato, quindi non si vede ancora nulla. Attiva "${t('enable')}".`,
+      drag_hint:'Trascina per spostare · Doppio clic per reimpostare',fab_hint_rc:'clic destro:',lang_auto:'Automatico',rule_saved_broad:(name,n)=>`Regola salvata: ${name} · Corrisponde a ${n} elementi in questa pagina. Sono molti: il selettore potrebbe essere troppo generico.`,rule_saved:(name,n)=>`Regola salvata: ${name} · Corrisponde a ${n} element${n!==1?'i':'o'} in questa pagina`,rule_saved_zero:name=>`Regola salvata: ${name} · Nessun elemento corrisponde in questa pagina. Il selettore potrebbe essere troppo specifico.`,rule_saved_off:name=>`Regola salvata: ${name} · Il mascheramento è disattivato, quindi non si vede ancora nulla. Attiva "${t('enable')}".`,
     },
     tr:{
       title:'Privacy Mosaic',enable:'Maskelemeyi etkinleştir',
@@ -438,7 +438,7 @@
       ob_next_title:'Başlayalım',ob_next_body:'Yukarıdaki Kurallar sekmesini açın ve bu siteyi maskelemeye başlamak için ilk kuralınızı ekleyin.',
       ob_next:'İleri',ob_skip:'Atla',ob_gotit:'Anladım',
       first_rule_tip_title:'İlk özel kural eklendi',first_rule_tip_body:'Artık kendi kuralınızı kullandığınıza göre, çakışma veya çelişkileri önlemek için tüm yerleşik kuralları kapatmayı düşünebilirsiniz.',first_rule_tip_warn:'Yerleşik kurallar kapalı. İstediğiniz zaman Kural Yöneticisi\'nden tekrar açabilirsiniz.',first_rule_tip_ok:'Anladım',
-      rule_saved:(name,n)=>`Kural kaydedildi: ${name} · Bu sayfada ${n} öğe eşleşti`,rule_saved_zero:name=>`Kural kaydedildi: ${name} · Bu sayfada eşleşen öğe yok. Seçici fazla spesifik olabilir.`,rule_saved_off:name=>`Kural kaydedildi: ${name} · Maskeleme kapalı olduğu için henüz bir etki görünmez. "${t('enable')}" seçeneğini açın.`,
+      drag_hint:'Taşımak için sürükleyin · Sıfırlamak için çift tıklayın',fab_hint_rc:'sağ tık:',lang_auto:'Otomatik',rule_saved_broad:(name,n)=>`Kural kaydedildi: ${name} · Bu sayfada ${n} öğe eşleşti. Bu çok fazla — seçici fazla geniş olabilir.`,rule_saved:(name,n)=>`Kural kaydedildi: ${name} · Bu sayfada ${n} öğe eşleşti`,rule_saved_zero:name=>`Kural kaydedildi: ${name} · Bu sayfada eşleşen öğe yok. Seçici fazla spesifik olabilir.`,rule_saved_off:name=>`Kural kaydedildi: ${name} · Maskeleme kapalı olduğu için henüz bir etki görünmez. "${t('enable')}" seçeneğini açın.`,
     },
   };
 
@@ -575,7 +575,10 @@
     });
     return out;
   }
+  let saveTimer=null;
+  function saveCfgSoon(ms=250){clearTimeout(saveTimer);saveTimer=setTimeout(saveCfg,ms);}
   function saveCfg(){
+    if(saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;}
     let out=cfg;
     try{
       const theirs=JSON.parse(GM_getValue(STORE,'null'));
@@ -1329,7 +1332,15 @@
 
   function updateFabTitle(){
     const fab=document.getElementById(`${P}-fab`);
-    if(fab) fab.title=`${t('menu_toggle').replace('Privacy Mosaic — ','')}  |  right-click: ${t('menu_panel').replace('Privacy Mosaic — ','')}`;
+    if(fab) fab.title=`${t('menu_toggle').replace('Privacy Mosaic — ','')}  |  ${t('fab_hint_rc')} ${t('menu_panel').replace('Privacy Mosaic — ','')}`;
+  }
+
+  let panelBuildTried=false;
+  function ensurePanel(){
+    if(panelEl||panelBuildTried)return panelEl;
+    panelBuildTried=true;
+    try{buildPanel();}catch(err){console.warn('[Privacy Mosaic] buildPanel failed:',err);}
+    return panelEl;
   }
 
   function buildPanel(){
@@ -1352,7 +1363,6 @@
 
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'){
-        if(document.getElementById(`${P}-rulemgr`)?.classList.contains('open'))return;
         if(detectMode){exitDetectMode();return;}
         if(panel.classList.contains('open')) closePanel();
       }
@@ -1360,13 +1370,13 @@
   }
 
   function initPanel(){
-    const langOptsHtml=`<div class="${P}-lang-opt${cfg.lang===''?' active':''}" data-lv="">🌐 Auto</div>`+
+    const langOptsHtml=`<div class="${P}-lang-opt${cfg.lang===''?' active':''}" data-lv="">🌐 ${t('lang_auto')}</div>`+
       LANG_OPTIONS.map(o=>`<div class="${P}-lang-opt${cfg.lang===o.value?' active':''}" data-lv="${o.value}">${o.label}</div>`).join('');
     const langLabel=cfg.lang===''?'🌐':(LANG_OPTIONS.find(o=>o.value===cfg.lang)?.label.slice(0,4)||'🌐');
 
     panelEl.innerHTML=trustedHTML(`
       <div class="${P}-phdr" style="position:relative!important;">
-        <span class="${P}-drag-handle" title="Drag to reposition · Double-click to reset">
+        <span class="${P}-drag-handle" title="${t('drag_hint')}">
           <svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor">
             <circle cx="3" cy="4" r="1.5"/><circle cx="7" cy="4" r="1.5"/>
             <circle cx="3" cy="8" r="1.5"/><circle cx="7" cy="8" r="1.5"/>
@@ -1534,8 +1544,9 @@
       cfg.intensity=+this.value;ivalEl.textContent=`${cfg.intensity}px`;
       document.documentElement.style.setProperty('--pm-r',`${cfg.intensity}px`);
       document.documentElement.style.setProperty('--pm-tile',`${cfg.intensity}px`);
-      saveCfg();
+      saveCfgSoon();
     });
+    panelEl.querySelector(`#${P}-sl`).addEventListener('change',()=>saveCfg());
     panelEl.querySelector(`#${P}-sl-reset`).addEventListener('click',()=>{
       cfg.intensity=8;
       panelEl.querySelector(`#${P}-sl`).value=8;
@@ -1546,8 +1557,9 @@
     });
 
     panelEl.querySelector(`#${P}-szsl`).addEventListener('input',function(){
-      cfg.iconSize=+this.value;isizeEl.textContent=`${cfg.iconSize}px`;onIconSizeChange();
+      cfg.iconSize=+this.value;isizeEl.textContent=`${cfg.iconSize}px`;onIconSizeChange(true);
     });
+    panelEl.querySelector(`#${P}-szsl`).addEventListener('change',()=>saveCfg());
     panelEl.querySelector(`#${P}-szsl-reset`).addEventListener('click',()=>{
       cfg.iconSize=36;
       panelEl.querySelector(`#${P}-szsl`).value=36;
@@ -1662,6 +1674,9 @@
     const addBtn=q('add-rule');if(addBtn)addBtn.textContent=t('add_rule');
     q('hint').textContent=t('hint');
     const closeEl=q('close');if(closeEl)closeEl.title=t('close');
+    const dragEl=panelEl.querySelector(`.${P}-drag-handle`);if(dragEl)dragEl.title=t('drag_hint');
+    const autoOpt=panelEl.querySelector(`.${P}-lang-opt[data-lv=""]`);if(autoOpt)autoOpt.textContent=`🌐 ${t('lang_auto')}`;
+    const mgrBtn=q('open-rulemgr');if(mgrBtn)mgrBtn.textContent=`⚙️ ${t('rule_manager')}`;
     const themeBtn=q('theme-btn');
     if(themeBtn){themeBtn.textContent=cfg.theme==='dark'?'☀️':'🌙';themeBtn.title=cfg.theme==='dark'?t('theme_light'):t('theme_dark');}
     const langBtnEl=q('lang-btn');
@@ -1817,16 +1832,15 @@
     applyTheme(cfg.theme);
     mgr.querySelector(`#${P}-rulemgr-close`).addEventListener('click',closeRuleManager);
     mgr.addEventListener('click',onRuleMgrClick);
-    document.addEventListener('keydown',e=>{
-      if(e.key==='Escape'&&mgr.classList.contains('open'))closeRuleManager();
-    });
     return mgr;
   }
 
   function openRuleManager(){
     buildRuleManager();
     document.getElementById(`${P}-rulemgr-backdrop`).classList.add('open');
-    document.getElementById(`${P}-rulemgr`).classList.add('open');
+    const mgr=document.getElementById(`${P}-rulemgr`);
+    mgr.classList.add('open');
+    registerEscLayer(mgr,closeRuleManager);
     renderRuleManager();
   }
 
@@ -2000,6 +2014,7 @@
   }
 
   function openPanel(){
+    if(!ensurePanel())return;
     setPanelPos();
     panelEl.classList.add('open');
     if(syncRulesFromStore()){
@@ -2013,6 +2028,7 @@
     renderOnboardBanner();
   }
   function closePanel(){
+    if(!panelEl)return;
     panelEl.classList.remove('open');
     syncFabShow();
   }
@@ -2183,12 +2199,28 @@
   }
   function setBackdropClose(backdrop,close){backdrop.onclick=close;}
 
+  const escLayers=[];
+  function registerEscLayer(el,close){
+    const i=escLayers.findIndex(l=>l.el===el);
+    if(i>=0)escLayers.splice(i,1);
+    escLayers.push({el,close});
+  }
+  function onGlobalEsc(e){
+    if(e.key!=='Escape'||e.isComposing)return;
+    while(escLayers.length&&!escLayers[escLayers.length-1].el.classList.contains('open'))escLayers.pop();
+    const top=escLayers[escLayers.length-1];
+    if(!top)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    top.close();
+  }
+
   function showRuleDialog(selector,opts={}){
     const{readonly=false,site=location.hostname,onSaved=null,editId=detectEditId}=opts;
     ensureEl(`${P}-rule-dialog-backdrop`).classList.add('open');
     const existingRule=editId?cfg.customRules.find(r=>r.id===editId):null;
     const isEdit=!!existingRule;
     const dlg=ensureEl(`${P}-rule-dialog`);
+    registerEscLayer(dlg,closeRuleDialog);
     const selRowHtml=readonly
       ?`<div class="${P}-rd-sel readonly" title="${escapeHtmlAttr(t('rule_edit_elsewhere')(site))}">${escapeHtmlText(selector)}</div>
          <div class="${P}-rule-badge" style="margin-top:4px;">${t('rule_offsite')} · ${escapeHtmlText(t('rule_edit_elsewhere')(site))}</div>`
@@ -2219,7 +2251,7 @@
       const afterSave=()=>{
         if(onSaved){onSaved();return;}
         openPanel();
-        panelEl.querySelector(`.${P}-tab[data-tab="rules"]`)?.click();
+        panelEl?.querySelector(`.${P}-tab[data-tab="rules"]`)?.click();
         renderCustomRules();
         showRuleSavedToast(name,selector);
       };
@@ -2259,15 +2291,17 @@
       </div>
     `);
     dlg.classList.add('open');
+    const dismiss=()=>{
+      dlg.classList.remove('open');
+      if(onDismiss)onDismiss();
+    };
+    registerEscLayer(dlg,dismiss);
 
     dlg.querySelector(`#${P}-fr-sw`).addEventListener('click',function(){
       toggleDefaultRules(this);
       dlg.querySelector(`#${P}-fr-warn`).classList.toggle('show',!cfg.defaultRulesEnabled);
     });
-    dlg.querySelector(`#${P}-fr-ok`).addEventListener('click',()=>{
-      dlg.classList.remove('open');
-      if(onDismiss)onDismiss();
-    });
+    dlg.querySelector(`#${P}-fr-ok`).addEventListener('click',dismiss);
   }
 
   function showConfirmDialog(message,onConfirm){
@@ -2282,6 +2316,7 @@
     `);
     backdrop.classList.add('open');dlg.classList.add('open');
     const close=()=>{backdrop.classList.remove('open');dlg.classList.remove('open');};
+    registerEscLayer(dlg,close);
     dlg.querySelector(`#${P}-cf-cancel`).addEventListener('click',close,{once:true});
     dlg.querySelector(`#${P}-cf-ok`).addEventListener('click',()=>{close();onConfirm();},{once:true});
     setBackdropClose(backdrop,close);
@@ -2300,27 +2335,25 @@
     try{return [...document.querySelectorAll(selector)].filter(el=>!el.closest(GUARD)).length;}
     catch(_){return 0;}
   }
+  const BROAD_RULE_MATCHES=500;
   function showRuleSavedToast(name,selector){
     if(!enabled){showToast(t('rule_saved_off')(name),7000);return;}
     const n=countRuleMatches(selector);
     if(n===0){showToast(t('rule_saved_zero')(name),7000);return;}
+    if(n>BROAD_RULE_MATCHES){showToast(t('rule_saved_broad')(name,n),7000);return;}
     showToast(t('rule_saved')(name,n));
   }
 
   function showLanguageDialog(){
     const backdrop=ensureEl(`${P}-lang-dialog-backdrop`);
     const dlg=ensureEl(`${P}-lang-dialog`);
-    const rowsHtml=`<div class="${P}-lang-opt${cfg.lang===''?' active':''}" data-lv="">🌐 Auto</div>`+
+    const rowsHtml=`<div class="${P}-lang-opt${cfg.lang===''?' active':''}" data-lv="">🌐 ${t('lang_auto')}</div>`+
       LANG_OPTIONS.map(o=>`<div class="${P}-lang-opt${cfg.lang===o.value?' active':''}" data-lv="${o.value}">${o.label}</div>`).join('');
     dlg.innerHTML=trustedHTML(`
       <div class="${P}-rd-title">🌐 ${t('language')}</div>
       <div id="${P}-lang-dialog-list">${rowsHtml}</div>
     `);
-    const close=()=>{
-      backdrop.classList.remove('open');dlg.classList.remove('open');
-      document.removeEventListener('keydown',onEsc);
-    };
-    const onEsc=e=>{if(e.key==='Escape')close();};
+    const close=()=>{backdrop.classList.remove('open');dlg.classList.remove('open');};
     dlg.querySelector(`#${P}-lang-dialog-list`).addEventListener('click',e=>{
       const opt=e.target.closest(`.${P}-lang-opt`);
       if(!opt)return;
@@ -2329,7 +2362,7 @@
     },{once:false});
     backdrop.classList.add('open');dlg.classList.add('open');
     setBackdropClose(backdrop,close);
-    document.addEventListener('keydown',onEsc);
+    registerEscLayer(dlg,close);
   }
 
   function saveRule(name,selector,onFirstRuleDismiss){
@@ -2418,6 +2451,7 @@
     } else {
       removeMosaic();
       removeCustomEffects();
+      updateCount();
     }
     syncObserver();
     saveCfg();
@@ -2425,7 +2459,7 @@
   }
   function onStyleChange(s){
     cfg.style=s;
-    panelEl.querySelectorAll(`.${P}-btn`).forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    panelEl?.querySelectorAll(`.${P}-btn`).forEach(b=>b.classList.toggle('on',b.dataset.s===s));
     updateIntensityUi();
     if(enabled){removeMosaic();scanAndTag();}
     if(enabled&&customRulesActive()){removeCustomEffects();scanCustomRules();}
@@ -2448,11 +2482,11 @@
     ).join(''));
   }
 
-  function onIconSizeChange(){
+  function onIconSizeChange(soon){
     const fab=document.getElementById(`${P}-fab`);
     if(fab){fab.innerHTML=trustedHTML(fabIconSVG(cfg.iconSize));fab.style.cssText=`width:${cfg.iconSize+14}px;height:${cfg.iconSize+14}px;`;}
     if(fabWrapEl)setFabWrapPadding(fabWrapEl,cfg.iconSize);
-    saveCfg();
+    if(soon)saveCfgSoon();else saveCfg();
   }
 
   function updateIntensityUi(){
@@ -2713,8 +2747,8 @@
       catch(err){console.warn(`[Privacy Mosaic] ${name} failed:`,err);}
     };
     const go=()=>{
+      stage('escHandler',()=>window.addEventListener('keydown',onGlobalEsc,true));
       stage('buildFab',buildFab);
-      stage('buildPanel',buildPanel);
       stage('registerMenus',registerMenus);
       stage('setupExemption',setupExemption);
       stage('startObserver',startObserver);
