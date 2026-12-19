@@ -5,7 +5,18 @@
 ---
 
 > 💡 **Overview**
-> Privacy Mosaic hides avatars, usernames, and user IDs on a page by blurring them or covering them with a redaction fill. It includes built-in rules for common patterns and lets you create your own rules by clicking the elements you want hidden. A Rule Manager lists the rules saved for every site, and Alt + Click reveals a single masked element.
+> Element Mosaic hides avatars, usernames, and user IDs on a page by blurring them or covering them with a redaction fill. It includes built-in rules for common patterns and lets you create your own rules by clicking the elements you want hidden. A Rule Manager lists the rules saved for every site, and Alt + Click reveals a single masked element.
+
+<details open>
+  <summary><small style="color: #666;">Hide video</small></summary>
+
+  <video
+    src="https://files.catbox.moe/udz0gj.mp4"
+    controls
+    width="600">
+  </video>
+
+</details>
 
 ---
 
@@ -38,7 +49,7 @@ Covers avatars, usernames, and IDs with a blur or a redaction fill.
 Applies to common avatar, username, and user ID patterns on every site.
 
 - 55 built-in rules run while masking is on.
-- The script masks text that looks like an @username mention inside posts, comments, cards, and messages.
+- The script masks text that looks like an `@username` mention inside posts, comments, cards, and messages.
 - The bar at the top of the Rules tab shows whether the built-in rules are active and how many elements they matched on the current page.
 - The 🟠 button on that bar outlines built-in matches in amber, which separates them from matches made by your own rules.
 
@@ -73,7 +84,7 @@ Removes the mask from a single element.
 
 ### Known Constraints & Limitations
 
-- **Coverage:** The built-in rules recognize common patterns and cannot cover every site. Many pages need your own rules for the elements you want hidden. The script masks @username mentions only inside posts, comments, cards, and messages, and only when the name has between 2 and 30 characters.
+- **Coverage:** The built-in rules recognize common patterns and cannot cover every site. Many pages need your own rules for the elements you want hidden. The script masks `@username` mentions only inside posts, comments, cards, and messages, and only when the name has between 2 and 30 characters.
 - **Embedded frames:** The script runs on the main page only. Content shown inside embedded frames is not masked.
 - **Rules from other sites:** You can rename, switch on or off, or delete a rule saved on one site from any page. Picking a new target element for that rule requires a visit to its site.
 - **Timing:** The script masks content that loads after the page finishes, such as new posts while scrolling, a short moment after it appears.
